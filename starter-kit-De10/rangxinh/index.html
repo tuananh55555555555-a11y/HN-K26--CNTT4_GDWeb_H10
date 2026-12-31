@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Răng Xinh Dental - Nha khoa gia dình.</title>
+  <title>Rang Xinh Dental - Nha khoa gia đình</title>
+  <link rel="stylesheet" href="css/style.css">
   <!-- HOAN_THIEN (Mục 4.1, 4.4): viewport, title, liên kết css/style.css -->
 </head>
 <body>
-  <div class="header"> <!-- doi thanh header -->
+  <header class="header site-header"> <!-- doi thanh header -->
     <div class="container header-inner">
       <a class="logo" href="index.html">Răng Xinh Dental</a>
-      <div class="nav"> <!-- doi thanh nav -->
+      <nav class="nav main-nav"> <!-- doi thanh nav -->
         <ul>
           <li><a href="index.html#bac-si">Bác sĩ</a></li>
           <li><a href="index.html#bang-gia">Bảng giá</a></li>
           <li><a href="dat-kham.html">Đặt khám</a></li>
         </ul>
-      </div>
+      </nav>
       <a class="btn btn-cta" href="dat-kham.html">Đặt lịch khám</a>
     </div>
-  </div>
+  </header>
 
-  <div class="main"> <!-- doi thanh main -->
+  <main class="main"> <!-- doi thanh main -->
     <div class="hero">
       <div class="hero-text">
         <h1>Nụ cười khỏe cho cả nhà</h1>
@@ -31,12 +32,12 @@
       <img class="hero-img" src="images/hero.jpg" alt="Ảnh giới thiệu Răng Xinh Dental" width="640" height="420">
     </div>
 
-    <section id="bac-si">
-      <h1 class="section-title">Đội ngũ bác sĩ</h1>
+    <section id="bac-si" class="container">
+      <h2 class="section-title">Đội ngũ bác sĩ</h2>
       <div class="card-list">
         <article class="card">
           <div class="card-img">
-            <img src="images/bac-si-1.jpg" width="600" height="400">
+            <img src="images/bac-si-1.jpg" alt="Bác sĩ Trần Minh An đang làm việc tại phòng khám" width="600" height="400">
             <span class="badge">Chuyên gia</span>
           </div>
           <h3>BS. Trần Minh An</h3>
@@ -48,7 +49,7 @@
         </article>
         <article class="card">
           <div class="card-img">
-            <img src="images/bac-si-2.jpg" width="600" height="400">
+            <img src="images/bac-si-2.jpg" alt="Bác sĩ Lê Thu Hà tại phòng khám nha khoa" width="600" height="400">
           </div>
           <h3>BS. Lê Thu Hà</h3>
           <p>Nha khoa trẻ em.</p>
@@ -59,7 +60,7 @@
         </article>
         <article class="card">
           <div class="card-img">
-            <img src="images/bac-si-3.jpg" width="600" height="400">
+            <img src="images/bac-si-3.jpg" alt="Bác sĩ Phạm Quốc Bảo trong trang phục bác sĩ" width="600" height="400">
             <span class="badge">Chuyên gia</span>
           </div>
           <h3>BS. Phạm Quốc Bảo</h3>
@@ -72,12 +73,52 @@
       </div>
     </section>
 
-    <section id="bang-gia">
-      <!-- HOAN_THIEN (Mục 4.1, 4.2): tiêu đề "Bảng giá" và bảng -->
+    <section id="bang-gia" class="container">
+      <h2 class="section-title">Bảng giá</h2>
+      <table>
+        <caption>Bảng giá dịch vụ</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dịch vụ</th>
+            <th scope="col">Trường hợp</th>
+            <th scope="col">Giá (đồng)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cạo vôi răng</td>
+            <td>Mọi trường hợp</td>
+            <td>150.000</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Trám răng</td>
+            <td>Răng sữa</td>
+            <td>200.000</td>
+          </tr>
+          <tr>
+            <td>Răng vĩnh viễn</td>
+            <td>350.000</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Tẩy trắng</td>
+            <td>Tại phòng khám</td>
+            <td>2.500.000</td>
+          </tr>
+          <tr>
+            <td>Tại nhà</td>
+            <td>1.500.000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Khám và tư vấn miễn phí.</td>
+          </tr>
+        </tfoot>
+      </table>
     </section>
-  </div>
+  </main>
 
-  <div class="footer"> <!-- doi thanh footer -->
+  <footer class="footer site-footer"> <!-- doi thanh footer -->
     <div class="container footer-inner">
         <div class="footer-col">
           <h3>Răng Xinh Dental</h3>
@@ -85,18 +126,18 @@
         </div>
         <div class="footer-col">
           <h3>Liên hệ</h3>
-          <p><a href="https://www.facebook.com/rangxinh.demo">Facebook Răng Xinh Dental</a></p>
+          <p><a href="https://www.facebook.com/rangxinh.demo" target="_blank" rel="noopener">Facebook Răng Xinh Dental</a></p>
         </div>
         <div class="footer-col">
           <h3>Bản tin</h3>
           <!-- HOAN_THIEN (Mục 4.3): bổ sung method, action, for, name -->
-          <form class="newsletter">
-            <label for="">Nhận ưu đãi qua email</label>
-            <input type="email" id="email-tin" placeholder="email@vidu.com">
+          <form class="newsletter" method="post" action="dang-ky-tin.html">
+            <label for="email-tin">Nhận ưu đãi qua email</label>
+            <input type="email" id="email-tin" name="email" placeholder="email@vidu.com">
             <button type="submit">Đăng ký</button>
           </form>
         </div>
     </div>
-  </div>
+  </footer>
 </body>
 </html>
