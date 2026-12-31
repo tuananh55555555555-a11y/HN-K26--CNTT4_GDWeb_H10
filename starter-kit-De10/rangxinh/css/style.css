@@ -316,3 +316,29 @@ tfoot td {
 
 /* ===== Mục 4.7 (Pha 2): Responsive, mobile-first ===== */
 /* PHA_2 */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .main-nav,
+  .nav {
+    flex: 1 1 100%;
+  }
+
+  .main-nav ul,
+  .nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .hero {
+    flex-wrap: wrap;
+  }
+
+  .hero-img {
+    width: 100%;
+  }
+}
