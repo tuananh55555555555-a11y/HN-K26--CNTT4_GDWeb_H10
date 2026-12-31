@@ -67,7 +67,7 @@ h1 {
 }
 
 .card {
-  flex-basis: 100%;
+  flex: 0 0 100%;
   /* HOAN_THIEN */
   padding: 1rem;
   border: 1px solid #bae6fd;
@@ -142,7 +142,8 @@ h1 {
 
 .hero {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 2rem;
 }
 
@@ -151,22 +152,25 @@ h1 {
 }
 
 .hero-img {
-  width: 45%;
+  width: 100%;
+  max-width: 100%;
   height: auto;
 }
 
 .footer-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 2rem;
 }
 
 .footer-col {
-  flex: 1 1 220px;
+  flex: 1 1 auto;
 }
 
 img {
   display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .card img {
@@ -316,6 +320,28 @@ tfoot td {
 
 /* ===== Mục 4.7 (Pha 2): Responsive, mobile-first ===== */
 /* PHA_2 */
+/* Mobile-first: một thẻ mỗi hàng, hero và footer xếp dọc. */
+.card {
+  flex-basis: 100%;
+}
+
+.hero {
+  flex-direction: column;
+}
+
+.hero-img {
+  width: 100%;
+}
+
+.footer-inner {
+  flex-direction: column;
+}
+
+.footer-col {
+  flex-basis: auto;
+}
+
+/* Header gọn trên màn hình nhỏ. */
 @media (max-width: 600px) {
   .header-inner {
     flex-wrap: wrap;
@@ -333,12 +359,31 @@ tfoot td {
     justify-content: center;
     gap: 0.75rem;
   }
+}
 
+/* Từ 768px: hero nằm ngang, ba thẻ trên mỗi hàng. */
+@media (min-width: 768px) {
   .hero {
-    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
   }
 
   .hero-img {
-    width: 100%;
+    width: 45%;
+  }
+
+  .card {
+    flex-basis: calc((100% - 2.5rem) / 3);
+  }
+}
+
+/* Từ 1024px: các cột chân trang nằm ngang. */
+@media (min-width: 1024px) {
+  .footer-inner {
+    flex-direction: row;
+  }
+
+  .footer-col {
+    flex-basis: 220px;
   }
 }
